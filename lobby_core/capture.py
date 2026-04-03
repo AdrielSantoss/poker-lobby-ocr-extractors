@@ -20,8 +20,18 @@ def minimize_windows_with_titles(title_parts: list[str]):
                 continue
 
 
-def activate_window(title_part: str):
+def activate_window(title_part: str, exclude_title_parts: list[str] | None = None):
     windows = gw.getWindowsWithTitle(title_part)
+    if exclude_title_parts:
+        excludes = [x.lower() for x in exclude_title_parts if x]
+        filtered = []
+        for w in windows:
+            title = (w.title or "").lower()
+            if any(ex in title for ex in excludes):
+                continue
+            filtered.append(w)
+        windows = filtered
+
     if not windows:
         raise RuntimeError(f"Janela contendo '{title_part}' nao encontrada.")
 

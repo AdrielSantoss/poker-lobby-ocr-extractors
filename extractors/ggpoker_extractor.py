@@ -2,7 +2,6 @@ import json
 import re
 
 import cv2
-import numpy as np
 import pytesseract
 
 from lobby_core import (
@@ -26,10 +25,15 @@ pytesseract.pytesseract.tesseract_cmd = r"C:\Users\PC\AppData\Local\Programs\Tes
 
 WINDOW_TITLE_PART = "GGPoker"
 OUTPUT_FILE = "mesas_ggpoker.json"
-BLOCKING_WINDOW_TITLES = ["Visual Studio Code"]
+BLOCKING_WINDOW_TITLES = ["Visual Studio Code", "Code"]
+WINDOW_TITLE_EXCLUDES = ["Visual Studio Code", "Code"]
 
 # Ajuste conforme sua janela
 REGION_RELATIVE = (20, 40, 1520, 930)
+
+# Area da tabela dentro da imagem capturada (proporcoes)
+# [x1, y1, x2, y2] em percentual da imagem capturada.
+TABLE_RELATIVE_BOUNDS = (0.00, 0.16, 0.55, 0.985)
 
 # Proporções horizontais aproximadas da tabela da imagem enviada
 # [status | event_name | buy_in | players | prize]
@@ -41,9 +45,8 @@ COLUMN_SPLITS = {
     "prize": (0.90, 1.00),
 }
 
-HEADER_SKIP_PX = 28
-MIN_ROW_HEIGHT = 18
-MAX_ROW_HEIGHT = 38
+HEADER_SKIP_PX = 34
+ROW_HEIGHT_PX = 27
 
 NOISE_TEXTS = [
     "start", "event name", "buy-in", "players", "prize",
@@ -86,54 +89,19 @@ def is_noise_row(joined: str) -> bool:
     return False
 
 
-def preprocess_for_row_detection(img):
-    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-
-    # Realça linhas claras e texto
-    blur = cv2.GaussianBlur(gray, (3, 3), 0)
-    _, thr = cv2.threshold(blur, 160, 255, cv2.THRESH_BINARY)
-
-    # Une conteúdo horizontal das linhas
-    kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (45, 1))
-    merged = cv2.morphologyEx(thr, cv2.MORPH_CLOSE, kernel, iterations=1)
-
-    return gray, merged
-
-
 def detect_row_bounds(img):
-    gray, merged = preprocess_for_row_detection(img)
-
-    # conta pixels "claros" por linha
-    row_sum = np.sum(merged > 0, axis=1)
-
-    # ignora cabeçalho
-    row_sum[:HEADER_SKIP_PX] = 0
-
-    threshold = max(40, int(img.shape[1] * 0.10))
-    ys = np.where(row_sum > threshold)[0]
-
-    if len(ys) == 0:
-        return []
-
-    groups = []
-    current = [ys[0]]
-
-    for y in ys[1:]:
-        if y - current[-1] <= 3:
-            current.append(y)
-        else:
-            groups.append(current)
-            current = [y]
-
-    groups.append(current)
+    h, w = img.shape[:2]
+    rx1, ry1, rx2, ry2 = TABLE_RELATIVE_BOUNDS
+    table_x1 = max(0, int(w * rx1))
+    table_y1 = max(0, int(h * ry1))
+    table_x2 = min(w, int(w * rx2))
+    table_y2 = min(h, int(h * ry2))
 
     bounds = []
-    for g in groups:
-        y1 = max(0, min(g) - 2)
-        y2 = min(img.shape[0], max(g) + 2)
-        h = y2 - y1
-        if MIN_ROW_HEIGHT <= h <= MAX_ROW_HEIGHT:
-            bounds.append((y1, y2))
+    y = table_y1 + HEADER_SKIP_PX
+    while y + ROW_HEIGHT_PX <= table_y2:
+        bounds.append((y, y + ROW_HEIGHT_PX, table_x1, table_x2))
+        y += ROW_HEIGHT_PX
 
     return bounds
 
@@ -262,11 +230,69 @@ def normalize_money(text: str):
     text = text.replace(" ", "")
     text = text.replace("..", ".")
     text = text.replace(",,", ",")
+    text = text.replace("S", "$")
+
+    if text.startswith("$"):
+        text = "$" + re.sub(r"[^0-9,.-]", "", text[1:])
+    else:
+        text = re.sub(r"[^0-9,.$-]", "", text)
 
     if "$" not in text and re.search(r"\d", text):
         text = f"${text}"
 
+    if re.match(r"^\d+\$", text):
+        text = "$" + text.replace("$", "")
+
     return text
+
+
+def money_to_float(text: str) -> float | None:
+    if not text:
+        return None
+    cleaned = text.replace("$", "").replace(",", "")
+    try:
+        return float(cleaned)
+    except ValueError:
+        return None
+
+
+def pick_buyin_from_event(event_name: str):
+    candidates = re.findall(r"\$\s*\d+(?:[.,]\d{1,2})?", event_name)
+    parsed = []
+    for c in candidates:
+        m = normalize_money(c)
+        v = money_to_float(m)
+        if v is None:
+            continue
+        # buy-in tipicamente <= 300 nesses lobbies
+        if 0 < v <= 300:
+            parsed.append((v, m))
+    if not parsed:
+        return ""
+    return parsed[0][1]
+
+
+def clean_event_name(text: str):
+    text = clean_text(text)
+    text = text.replace("{", "[").replace("}", "]")
+    text = re.sub(r"^[^A-Za-z0-9$]+", "", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def is_event_name_quality_ok(event_name: str):
+    if not event_name or len(event_name) < 8:
+        return False
+
+    words = re.findall(r"[A-Za-z]{3,}", event_name)
+    if len(words) < 2:
+        return False
+
+    weird = re.findall(r"[^A-Za-z0-9\s\$\[\]\(\)\.,:\-']", event_name)
+    if len(weird) > max(3, int(len(event_name) * 0.12)):
+        return False
+
+    return True
 
 
 def normalize_players(text: str):
@@ -276,7 +302,7 @@ def normalize_players(text: str):
 
 
 def parse_event_name(text: str):
-    text = clean_text(text)
+    text = clean_event_name(text)
 
     gtd = None
     stage = None
@@ -311,19 +337,35 @@ def extract_row_data(row_img):
 
     parsed_event = parse_event_name(event_name_raw)
 
-    joined = f"{status} {parsed_event['event_name']} {buy_in} {players} {prize}".strip()
+    event_name = parsed_event["event_name"]
+
+    # fallback/correcao de buy-in com base no nome do evento
+    fallback_buyin = pick_buyin_from_event(event_name)
+    buyin_value = money_to_float(buy_in)
+    if not buy_in and fallback_buyin:
+        buy_in = fallback_buyin
+        buyin_value = money_to_float(buy_in)
+    elif fallback_buyin and buyin_value is not None and buyin_value > 300:
+        buy_in = fallback_buyin
+        buyin_value = money_to_float(buy_in)
+
+    joined = f"{status} {event_name} {buy_in} {players} {prize}".strip()
     if is_noise_row(joined):
         return None
 
     # regra básica de validade
-    if not parsed_event["event_name"]:
+    if not is_event_name_quality_ok(event_name):
         return None
     if not buy_in and not prize:
+        return None
+    if buyin_value is not None and buyin_value > 400:
+        return None
+    if players == 0 and not re.search(r"gtd|satellite|hyper|bounty|daily|step|ggmasters", event_name, re.IGNORECASE):
         return None
 
     return {
         "status": status,
-        "event_name": parsed_event["event_name"],
+        "event_name": event_name,
         "buy_in": buy_in,
         "players": players,
         "prize": prize,
@@ -365,7 +407,7 @@ def main():
     minimize_windows_with_titles(BLOCKING_WINDOW_TITLES)
 
     print("Ativando janela...")
-    win = activate_window(WINDOW_TITLE_PART)
+    win = activate_window(WINDOW_TITLE_PART, exclude_title_parts=WINDOW_TITLE_EXCLUDES)
 
     region_abs = get_absolute_region(win, REGION_RELATIVE)
     print("Região absoluta:", region_abs)
@@ -379,9 +421,9 @@ def main():
     rows = []
     debug_preview = img.copy()
 
-    for idx, (y1, y2) in enumerate(row_bounds):
-        row_img = img[y1:y2, :]
-        cv2.rectangle(debug_preview, (0, y1), (img.shape[1] - 1, y2), (0, 255, 0), 1)
+    for idx, (y1, y2, x1, x2) in enumerate(row_bounds):
+        row_img = img[y1:y2, x1:x2]
+        cv2.rectangle(debug_preview, (x1, y1), (x2 - 1, y2), (0, 255, 0), 1)
 
         if idx < 3:
             save_debug_columns(row_img, idx)
