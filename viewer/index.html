@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lobby Viewer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">OCR Lobby Viewer</p>
+        <h1>Mesas extraidas, organizadas em um painel unico.</h1>
+        <p class="hero-copy">Visualize PokerStars e GGpoker em um site estatico simples, com filtros, busca e metricas rapidas.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="refreshButton" class="button button-primary">Extrair agora</button>
+        <span id="loadingIndicator" class="loading-indicator hidden" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          Extraindo dados...
+        </span>
+        <span id="statusBadge" class="status-badge">Carregando...</span>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="control-bar">
+        <label class="field">
+          <span>Fonte</span>
+          <select id="sourceSelect"></select>
+        </label>
+
+        <label class="field field-grow">
+          <span>Buscar</span>
+          <input id="searchInput" type="search" placeholder="Ex.: bounty, turbo, hyper, hold'em">
+        </label>
+
+        <label class="field">
+          <span>Ordenar</span>
+          <select id="sortSelect">
+            <option value="default">Padrao</option>
+            <option value="buy_in_desc">Maior buy-in</option>
+            <option value="players_desc">Mais inscritos/jogadores</option>
+            <option value="gtd_desc">Maior GTD / prize</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="app-status-grid" id="appStatusGrid"></section>
+
+      <section class="stats-grid" id="statsGrid"></section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-title">Mesas encontradas</p>
+            <p class="panel-subtitle" id="resultCount">0 resultados</p>
+          </div>
+          <div class="legend">
+            <span class="legend-chip pokerstars">PokerStars</span>
+            <span class="legend-chip ggpoker">GGpoker</span>
+          </div>
+        </div>
+
+        <div id="runFeedback" class="run-feedback hidden"></div>
+
+        <details class="logs-details" id="logsDetails">
+          <summary>Ver logs da extração</summary>
+          <pre id="logsContent" class="logs-content">Nenhuma extração executada ainda.</pre>
+        </details>
+
+        <div id="emptyState" class="empty-state hidden">
+          <h2>Nenhum dado carregado.</h2>
+          <p>Sirva a pasta do projeto com um servidor estatico e gere os JSONs antes de abrir esta pagina.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead id="tableHead"></thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
