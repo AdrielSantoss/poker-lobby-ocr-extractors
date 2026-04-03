@@ -16,6 +16,11 @@ SCRIPT_MAP = {
     "ggpoker": ROOT_DIR / "ggpoker.py",
 }
 
+OUTPUT_JSON_MAP = {
+    "pokerstars": ROOT_DIR / "mesas.json",
+    "ggpoker": ROOT_DIR / "mesas_ggpoker.json",
+}
+
 WINDOW_VALIDATORS = {
     "pokerstars": {
         "title_part": "Lobby PokerStars",
@@ -93,6 +98,11 @@ def run_extractor(source: str):
     }
 
 
+def clear_output_jsons() -> None:
+    for output_path in OUTPUT_JSON_MAP.values():
+        output_path.write_text("[]\n", encoding="utf-8")
+
+
 class ViewerHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT_DIR), **kwargs)
@@ -134,6 +144,9 @@ class ViewerHandler(SimpleHTTPRequestHandler):
         else:
             self.end_json({"ok": False, "error": "Fonte inválida"}, HTTPStatus.BAD_REQUEST)
             return
+
+        # Always start from clean files to avoid stale rows from previous runs.
+        clear_output_jsons()
 
         results = []
         for target in targets:

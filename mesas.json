@@ -1,75 +1,21 @@
 [
   {
-    "jogo": "",
-    "nome": "",
-    "buy_in": "US$ 70,000",
-    "gtd": "US$ 70,000 Gtds",
-    "total_premios": null,
-    "inscritos": 15,
-    "raw": "NL Helse\" 8 WSS 55 Mini Bounty Builder HR US$ 70,000 Gtds WSS St Sh. 15"
-  },
-  {
-    "jogo": "NL Hold'em",
-    "nome": "Thursday Thrill KO Progressivo",
-    "buy_in": "US$ 109",
-    "gtd": "US$ 50.000 Gtds",
-    "total_premios": "US$ 54,6K",
-    "inscritos": 546,
-    "raw": "NL Holdem > oO US$ 109 Thursday Thrill KO Progressivo US$ 50.000 Gtds US$ 54,6K 546 ."
-  },
-  {
     "jogo": "NL Hold'em",
     "nome": "Mini Thursday Thrill KO Progressivo",
     "buy_in": "US$ 22",
     "gtd": "US$ 30.000 Gtds",
     "total_premios": "US$ 45,9K",
     "inscritos": 2296,
-    "raw": "NL Hold'em > @o US$ 22 Mini Thursday Thrill KO Progressivo US$ 30.000 Gtds New Buy... US$ 45,9K 2296 . )"
-  },
-  {
-    "jogo": "NL Hold'em",
-    "nome": "Bounty Builder",
-    "buy_in": "US$ 2,20",
-    "gtd": "US$ 2.500 Gtds",
-    "total_premios": "US$ 3K",
-    "inscritos": 1569,
-    "raw": "NL Holdem > @ US$ 2,20 Bounty Builder US$ 2,20 US$ 2.500 Gtds US$ 3K 1569 a : a)"
+    "raw": "NL Hold'em > oO US$ 22 Mini Thursday Thrill KO Progressivo US$ 30.000 Gtds New Buy... US$ 45,9K 2296 NN ie"
   },
   {
     "jogo": "NL Hold'em",
     "nome": "Big",
-    "buy_in": "US$ 4,40",
-    "gtd": "US$ 1.500 Gtds",
-    "total_premios": "US$ 2K",
-    "inscritos": 55,
-    "raw": "NL Holdem ->@o US$ 4,40 Big US$ 4,40 US$ 1.500 Gtds US$ 2K 520 US$ 55 MINI BOUNTY BUILDER HR [KO"
-  },
-  {
-    "jogo": "NL Hold'em",
-    "nome": "Bounty Builder",
-    "buy_in": "US$ 7,50",
-    "gtd": "US$ 8.000 Gtds",
-    "total_premios": "US$ 10,5K",
-    "inscritos": 1575,
-    "raw": "NL Holdem > @ US$ 7,50 Bounty Builder US$ 7,50 US$ 8.000 Gtds US$ 10,5K 1575 PKO «BMAX «SX REENTRADA"
-  },
-  {
-    "jogo": "NL Hold'em",
-    "nome": "",
-    "buy_in": "US$ 12.000",
-    "gtd": "US$ 12.000 Gtds",
-    "total_premios": "US$ 16,8K",
-    "inscritos": 1716,
-    "raw": "NL Holdem > oO uss 11 MiniFenomeno US$ 12.000 Gtds US$ 16,8K 1716"
-  },
-  {
-    "jogo": "NL Hold'em",
-    "nome": "KO Progressivo Deep Stacks",
-    "buy_in": "US$ 16,50",
-    "gtd": "US$ 1.500 Gtds",
-    "total_premios": "US$ 2,6K",
-    "inscritos": 180,
-    "raw": "NL Hold'em > oO US$ 16,50 KO Progressivo Deep Stacks US$ 1.500 Gtds US$ 2,6K 180"
+    "buy_in": "US$ 2,20",
+    "gtd": "US$ 1.000 Gtds",
+    "total_premios": "US$ 1,3K",
+    "inscritos": 709,
+    "raw": "NL Hold'em »>@ US$ 2,20 Big US$ 2,20 US$ 1.000 Gtds US$ 1,3K 709 N 7"
   },
   {
     "jogo": "NL Hold'em",
@@ -78,53 +24,116 @@
     "gtd": "US$ 3.000 Gtds",
     "total_premios": "US$ 4,2K",
     "inscritos": 1460,
-    "raw": "NL Holdem >-o US$ 3,30 Bounty Builder US$ 3,30 US$ 3.000 Gtds US$ 4,2K 1460 YO oo 8h:"
+    "raw": "NL Hold'em > @ US$ 3,30 Bounty Builder US$ 3,30 US$ 3.000 Gtds US$ 4,2K 1460 te"
   },
   {
     "jogo": "NL Hold'em",
-    "nome": "",
-    "buy_in": "US$ 20.000",
-    "gtd": "US$ 20.000 Gtds",
-    "total_premios": "US$ 31K",
-    "inscritos": 3166,
-    "raw": "NLHol... * 2 >> @ uss 11 Mini Daily Cooldown Mystery Bounty US$ 20.000 Gtds US$ 31K 3166"
+    "nome": "Orbit",
+    "buy_in": "US$ 11",
+    "gtd": "US$ 2.000 Gtds",
+    "total_premios": "US$ 3,2K",
+    "inscritos": 336,
+    "raw": "NL Hold'em > @ US$ 11 Orbit US$ 2.000 Gtds US$ 3,2K 336 GD"
   },
   {
-    "jogo": "PL Omaha",
-    "nome": "",
-    "buy_in": "US$ 2,20",
-    "gtd": "US$ 150 Gtds",
-    "total_premios": "US$ 274",
-    "inscritos": 140,
-    "raw": "PL Omaha -o US$ 2,20 US$ 150 Gtds US$ 274 140 C\\ lugares Premiados"
-  },
-  {
-    "jogo": "8-Game o",
-    "nome": "US",
+    "jogo": "NL Hold'em",
+    "nome": "KO Progressivo",
     "buy_in": "US$ 1,10",
-    "gtd": "US$ 75 Gtd",
-    "total_premios": "US$ 93,10",
-    "inscritos": 95,
-    "raw": "8-Game »>o US$ 1,10 US US$ 75 Gtd US$ 93,10 95"
+    "gtd": "US$ 500 Gtds",
+    "total_premios": "US$ 554",
+    "inscritos": 566,
+    "raw": "NL Holdem ->oO US$ 1,10 KO Progressivo US$ 500 Gtds US$ 554 566"
   },
   {
-    "raw": "Buyin: US$ 55",
-    "cleaned": "Buyin: US$ 55",
+    "jogo": "PL 5-Card Draw",
+    "nome": "KO Progressivo Deep",
+    "buy_in": "US$ 5,50",
+    "gtd": "US$ 500 Gtds",
+    "total_premios": "US$ 744",
+    "inscritos": 152,
+    "raw": "PL 5 Card... ->o US$ 5,50 KO Progressivo Deep US$ 500 Gtds US$ 744 152"
+  },
+  {
+    "jogo": "NL Hold'em",
+    "nome": "Bounty Builder",
+    "buy_in": "US$ 5,50",
+    "gtd": "US$ 5.000 Gtds",
+    "total_premios": "US$ 6,3K",
+    "inscritos": 1288,
+    "raw": "NL Holdem -o US$ 5,50 Bounty Builder US$ 5,50 US$ 5.000 Gtds US$ 6,3K 1288 QO nance 3h"
+  },
+  {
+    "jogo": "NL Hold'em",
+    "nome": "Bounty Builder",
+    "buy_in": "US$ 55",
+    "gtd": "US$ 10.000 Gtds",
+    "total_premios": "US$ 11,6K",
+    "inscritos": 232,
+    "raw": "NL Hold'em > @ US$ 55 Bounty Builder US$ 55 US$ 10.000 Gtds US$ 11,6K 232 oo"
+  },
+  {
+    "jogo": "NL Hold'em",
+    "nome": "Bounty Builder",
+    "buy_in": "US$ 1,65",
+    "gtd": "US$ 1.500 Gtds",
+    "total_premios": "US$ 1,9K",
+    "inscritos": 1338,
+    "raw": "NL Hold'em > oO US$ 1,65 Bounty Builder US$ 1,65 US$ 1.500 Gtds US$ 1,9K 1338 Av, Total de Prémios US$."
+  },
+  {
+    "jogo": "NL Hold'em",
+    "nome": "Bounty Builder",
+    "buy_in": "US$ 16,50",
+    "gtd": "US$ 8.000 Gtds",
+    "total_premios": "US$ 9,8K",
+    "inscritos": 667,
+    "raw": "NL Holdem -o US$ 16,50 Bounty Builder US$ 16,50 US$ 8.000 Gtds US$ 9,8K 667 Premio B"
+  },
+  {
+    "jogo": "NL Hold'em",
+    "nome": "Bounty Builder",
+    "buy_in": "US$ 82",
+    "gtd": "US$ 2.000 Gtds",
+    "total_premios": "US$ 2.8K",
+    "inscritos": 38,
+    "raw": "NL Hold'em > @ US$ 82 Bounty Builder US$ 82 US$ 2.000 Gtds US$ 2.8K 38 oo -"
+  },
+  {
+    "jogo": "NL 5Card ... o",
+    "nome": "KO Progressivo US",
+    "buy_in": "US$ 3,30",
+    "gtd": "US$ 150 Gtd",
+    "total_premios": "US$ 223",
+    "inscritos": 76,
+    "raw": "NL 5Card ... »>o US$ 3,30 KO Progressivo US US$ 150 Gtd US$ 223 76 ®) Lugares Premiados"
+  },
+  {
+    "jogo": "",
+    "nome": "",
+    "buy_in": "US$ 300",
+    "gtd": "US$ 300 Gtds",
+    "total_premios": null,
+    "inscritos": 20,
+    "raw": "NL Hels 2™ 9 WE54412 ho Pregressi.2 US$ 300 Gtds WES 220 “20"
+  },
+  {
+    "raw": "Buy-In: US$ 1,10",
+    "cleaned": "Buy-In: US$ 1,10",
     "erro_parse": true,
-    "jogo": "Buyin:",
+    "jogo": "Buy-In:",
     "valores": null,
     "tipo": null,
     "buy_in": null,
-    "jogadores": 55
+    "jogadores": 10
   },
   {
-    "raw": "v? Primeiro US$ 5.57",
-    "cleaned": "v? Primeiro US$ 5.57",
+    "raw": "Primeiro US$ 2",
+    "cleaned": "Primeiro US$ 2",
     "erro_parse": true,
-    "jogo": "v? Primeiro",
+    "jogo": "Primeiro",
     "valores": null,
     "tipo": null,
     "buy_in": null,
-    "jogadores": 5
+    "jogadores": 2
   }
 ]

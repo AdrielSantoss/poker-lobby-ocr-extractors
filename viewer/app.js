@@ -185,6 +185,12 @@ function renderRunFeedback(message, tone = 'success') {
   runFeedback.classList.add(tone);
 }
 
+function hideRunFeedback() {
+  runFeedback.classList.add('hidden');
+  runFeedback.classList.remove('success', 'error');
+  runFeedback.textContent = '';
+}
+
 function setExtracting(isExtracting) {
   refreshButton.disabled = isExtracting;
   loadingIndicator.classList.toggle('hidden', !isExtracting);
@@ -239,6 +245,7 @@ function showToast(message) {
 async function triggerExtraction() {
   setExtracting(true);
   statusBadge.textContent = 'Executando extratores';
+  hideRunFeedback();
 
   try {
     await loadHealth();
@@ -277,7 +284,8 @@ async function triggerExtraction() {
         return `${item.source}: ok\n${(item.stdout || '').trim()}`.trim();
       })
       .join('\n\n');
-    renderRunFeedback(summary || 'Extração concluída com sucesso.', 'success');
+    // Success details stay in the collapsible logs panel; avoid green inline feedback.
+    hideRunFeedback();
     statusBadge.textContent = 'Extração concluída';
     showToast('Extração concluída com sucesso.');
     await loadSourceData();
